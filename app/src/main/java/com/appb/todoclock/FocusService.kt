@@ -105,6 +105,21 @@ class FocusService : LifecycleService() {
                 // 可选：在这里更新通知栏的文字，显示剩余时间
                 // updateNotification("剩余时间: ${remaining/1000/60}分钟")
             }
+            // --- ⬇️ 新增代码开始 ⬇️ ---
+            // 倒计时自然结束（非用户手动放弃），写入数据库
+            if (remaining <= 0) {
+                val minutes = (duration / 1000 / 60).toInt()
+                val record = FocusRecord(
+                    startTime = System.currentTimeMillis(),
+                    durationMinutes = minutes,
+                    tag = "默认" // 这里为了简化，暂时写死，你可以尝试从 Intent 获取 tag 传入
+                )
+
+                // 获取数据库并插入
+                val db = FocusDatabase.getDatabase(applicationContext)
+                db.focusDao().insert(record)
+            }
+            // --- ⬆️ 新增代码结束 ⬆️ ---
 
             // 倒计时结束
             withContext(Dispatchers.Main) {
