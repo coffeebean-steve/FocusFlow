@@ -45,9 +45,9 @@
         android:id="@+id/slider_duration"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:valueFrom="5"
+        android:valueFrom="1"
         android:valueTo="120"
-        android:stepSize="5"
+        android:stepSize="1"
         android:value="25"
         app:layout_constraintTop_toBottomOf="@id/tv_time_display"
         android:layout_marginTop="24dp"/>
