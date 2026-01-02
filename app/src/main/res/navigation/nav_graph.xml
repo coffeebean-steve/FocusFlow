@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.appb.todoclock.ui.HomeFragment"
+        android:label="专注" />
+
+    <fragment
+        android:id="@+id/nav_stats"
+        android:name="com.appb.todoclock.ui.StatisticsFragment"
+        android:label="统计" />
+
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.appb.todoclock.ui.ProfileFragment"
+        android:label="我的" />
+
+    <fragment
+        android:id="@+id/nav_focus"
+        android:name="com.appb.todoclock.ui.FocusFragment"
+        android:label="专注中" />
+
+</navigation>
