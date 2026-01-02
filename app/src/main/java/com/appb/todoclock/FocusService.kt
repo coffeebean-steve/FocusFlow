@@ -20,6 +20,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.appb.todoclock.data.FocusDatabase
+import com.appb.todoclock.data.FocusRecord
 
 /**
  * 核心服务：负责倒计时、播放白噪音、前台保活
